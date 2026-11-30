@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #222;
+  background: #fff;
+}
+
+header, main, footer {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.panel {
+  border: 1px solid #bcbcbc;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.register-form, .admin-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 12px;
+  align-items: start;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #888;
+  border-radius: 3px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.admin-form .form-actions button {
+  margin-left: 10px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: #444;
+}
+
+.question-card {
+  min-width: 0;
+  margin: 0 0 7px;
+  padding: 5px 8px 8px;
+  border: 1px solid #aaa;
+}
+
+.question-card:last-child {
+  margin-bottom: 0;
+}
+
+.question-card legend {
+  font-weight: bold;
+}
+
+.choice-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 3px 16px 0 0;
+}
+
+footer p {
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .register-form, .admin-form {
+    grid-template-columns: 1fr;
+  }
+}
