@@ -41,9 +41,9 @@ En 03-12 se compararon las referencias de los elementos DOM al responder, sustit
 
 ## Inspección y defensa
 
-En 03-13 se revisaron los perfiles de Firefox y Chrome disponibles sin encontrar React Developer Tools. La inspección visual de State y props y su captura siguen pendientes. Se prepararon [instrucciones oficiales y capturas de Moodle](docs/INSPECCION.txt) y un [guion de cinco minutos](docs/DEFENSA.txt).
+React Developer Tools 8.0.0 está instalada y habilitada en Firefox. Se comprobó Components con App seleccionado y Hooks → State desplegado tras responder con `gt5`, `shadow-dom` y «Una aplicación web para estudiantes». La inspección confirmó además `rendered by` y la jerarquía de componentes. Las [instrucciones y props comprobadas](docs/INSPECCION.txt) y el [guion de cinco minutos](docs/DEFENSA.txt) documentan la evidencia.
 
-Se encontró una Heladería parcial y una presentación hasta 03-07, pero no el libro (páginas 128–164) ni la rúbrica original. No se afirma haber completado las prácticas 03-08 a 03-13 de La Heladería ni una calificación de 20/20.
+No se encontró el libro con las páginas 128–164; las prácticas de La Heladería siguen pendientes de comprobar. La valoración técnica de los cuatro criterios se incluye en [inspección](docs/INSPECCION.txt); la defensa individual sigue pendiente.
 
 ## Uso de IA
 

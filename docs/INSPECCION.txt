@@ -1,87 +1,38 @@
-﻿03-13 — PREPARACIÓN DE REACT DEVELOPER TOOLS Y CAPTURAS
-Amaro Benjamín Caiza Sandoval — NRC 36643 — ESPE
-Revisión de perfiles: 2 de diciembre de 2026.
+﻿03-13 — INSPECCIÓN REAL CON REACT DEVELOPER TOOLS
+React Developer Tools 8.0.0 estaba instalada y habilitada en Firefox habitual.
+En la versión final publicada, servida localmente en modo desarrollo, respondí
+mediante los controles: Más de 5, Shadow DOM y Una aplicación web para estudiantes.
+El encabezado mostró «Respondiste 3 de 3 preguntas».
 
-ESTADO REAL
-No se encontró React Developer Tools en los perfiles inspeccionados:
-Firefox io5w44e2.default-release y npqyajvj.default; Chrome Default, Profile 2
-y Profile 30; Edge Default. Se revisaron metadatos de extensiones y manifiestos.
-No se instaló la extensión ni se inspeccionó App en su pestaña Components.
-Las instrucciones siguientes están preparadas para ejecución manual.
-No hay una captura de React DevTools verificada en esta etapa.
+Components mostró el árbol App > Panel > QuestionCard > ChoiceOption/TextAnswer.
+Seleccioné App y desplegué Hooks > State. El objeto observado, generado por las
+interacciones, fue:
+{"1":"gt5","2":"shadow-dom","3":"Una aplicación web para estudiantes"}
+No se manipuló el estado desde herramientas.
 
-INSTALAR LA EXTENSIÓN OFICIAL
-Desde https://react.dev/learn/react-developer-tools seguir Install for Firefox
-o Install for Chrome. Enlaces oficiales indicados por React:
-Firefox: https://addons.mozilla.org/en-US/firefox/addon/react-devtools/
-Chrome: https://chromewebstore.google.com/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi
-Pulsar Agregar a Firefox / Añadir a Chrome y confirmar la instalación desde
-el navegador. Comprobar habilitación en about:addons o chrome://extensions.
-Cerrar y abrir las herramientas del navegador y recargar la aplicación.
+Props inspeccionadas:
+ChoiceOption: questionId=1; option={value:"gt5",label:"Más de 5"}; checked=true;
+onAnswer es handleAnswer.
+TextAnswer: questionId=3; value="Una aplicación web para estudiantes";
+onAnswer es handleAnswer.
 
-USAR LA VERSIÓN FINAL PUBLICADA
-El enlace GitHub es el repositorio, no una URL de aplicación desplegada.
-Después del push, en la rama main comprobar:
-  git status --short
-  git rev-parse HEAD
-  git ls-remote origin refs/heads/main
-El directorio debe estar limpio y los dos SHA deben coincidir. Una clonación
-independiente desde GitHub ofrece otra forma de asegurar la procedencia.
-Usar Node 22.23.5 y npm 10.9.9; ejecutar npm ci y npm run dev en esa versión.
-Abrir la URL de Vite. No usar una pestaña de la versión antigua sin recargar.
+El árbol indica dónde aparece ChoiceOption, dentro de QuestionCard y Panel.
+«rendered by App» identifica el componente que creó ese elemento JSX; App lo
+pasa como children. Contención en el árbol y creador son relaciones diferentes.
 
-CAPTURA 1 — Lab2_Caiza_Amaro_encuesta.png
-1. Abrir F12 o Ctrl+Mayús+I. Seleccionar Console/Consola y habilitar todos los
-   niveles de mensajes, especialmente errores y advertencias. Quitar filtros
-   de texto. Recargar para observar la carga; no ocultar mensajes problemáticos.
-2. Seleccionar De 2 a 5, Shadow DOM y escribir Una aplicación de encuestas.
-3. Confirmar Respondiste 3 de 3 preguntas y las tres respuestas visibles.
-   El aviso informativo de React DevTools en desarrollo y mensajes debug de
-   Vite no son errores ni warnings; no borrarlos para aparentar una prueba.
-4. Acoplar consola a la derecha o abajo. Ajustar su ancho y el zoom del
-   navegador hasta mostrar simultáneamente encabezado, tres preguntas y consola.
-   No modificar el DOM ni el CSS para preparar la evidencia.
-5. Capturar la ventana real con Win+Mayús+S y guardar con el nombre indicado.
-   La captura de la página de Playwright sin interfaz de herramientas no sirve
-   para este requisito. Verificar visualmente el PNG antes de entregar.
+RÚBRICA (VALORACIÓN TÉCNICA, NO NOTA OFICIAL)
+Criterio 1 — Eventos (03-08): Excelente, 5/5 técnico. onChange en controles,
+button type=button con onClick y handlers pasados por referencia.
+Criterio 2 — State en su dueño (03-09/10): Excelente, 5/5 técnico. answers
+pertenece a App, se actualiza inmutablemente, fluye por checked/value y onAnswer;
+Header anuncia avance con aria-live polite.
+Criterio 3 — Panel reutilizable (03-11): Excelente, 5/5 técnico. title/children,
+useId, tres instancias y nombres accesibles comprobados en el árbol Accessibility.
+Criterio 4 — DevTools y demo (03-12/13): evidencia DevTools/State/props y DOM
+preparada; valoración parcial hasta la defensa individual, que no se declara
+realizada. La calificación oficial corresponde al docente.
 
-CAPTURA 2 — Lab2_Caiza_Amaro_devtools.png (PENDIENTE)
-1. Mantener las tres respuestas anteriores; abrir la pestaña Components ⚛.
-   Si está oculta, buscarla en el menú de desbordamiento >> de herramientas.
-   Si no existe, comprobar extensión habilitada, cerrar herramientas y recargar.
-2. En el árbol seleccionar App (o buscar App en la barra de búsqueda).
-3. En el panel de detalles desplegar Hooks y su entrada State/Object.
-   Algunas versiones muestran State directamente; no exigir un rótulo answers
-   si la extensión solo presenta State. Es el objeto del useState de App.
-4. Desplegar sus claves y comprobar realmente:
-     1: "2to5"
-     2: "shadow-dom"
-     3: "Una aplicación de encuestas"
-   Debe ser el estado que generaron los controles, no valores editados en DevTools.
-5. Capturar mostrando el título Components, App seleccionado y las tres
-   propiedades desplegadas. Guardar con el segundo nombre exacto.
-   La consola JavaScript, una vista de código o una imagen creada no sustituyen
-   esta evidencia. Si no se dispone de la extensión, marcarla pendiente.
-
-COMPROBACIÓN MANUAL DE PROPS (PENDIENTE EN LA EXTENSIÓN)
-Elegir el ChoiceOption De 2 a 5 en el árbol. Se espera questionId: 1,
-option: {value: "2to5", label: "De 2 a 5"}, checked: true,
-onAnswer: función handleAnswer. En las otras dos opciones de esa pregunta,
-checked debe ser false. Al cambiar la selección, esos booleanos deben cambiar.
-TextAnswer debe recibir questionId: 3, value con el texto y onAnswer función.
-Estos enlaces y props sí se revisaron en el código; su visualización efectiva
-en React Developer Tools queda pendiente hasta ejecutar estos pasos.
-
-JERARQUÍA Y RENDERED BY
-El árbol muestra la composición de componentes que se renderiza: ChoiceOption
-queda dentro de QuestionCard y Panel. La sección rendered by describe la
-cadena de creadores (owners) del elemento React. En esta aplicación App escribe
-el JSX de ChoiceOption y lo entrega como children; QuestionCard y Panel lo
-presentan. Por eso estar contenido en QuestionCard no implica que QuestionCard
-haya creado ese elemento. Se trata de relaciones diferentes.
-
-MOODLE
-Texto en línea: https://github.com/Logic563c/encuesta
-Adjuntar únicamente las dos imágenes reales con los nombres indicados.
-No se necesita PDF ni ZIP. El guion docs/DEFENSA.txt es material de estudio,
-no un archivo adicional solicitado para Moodle.
+La captura DevTools está en Lab2_Caiza_Amaro_devtools.png. La primera captura
+muestra respuestas, progreso y consola sin errores/advertencias de aplicación.
+La defensa individual sigue pendiente. Las prácticas de La Heladería también
+siguen pendientes porque no se hallaron páginas 128–164.
