@@ -1,0 +1,158 @@
+﻿LABORATORIO 2 — GUION PARA DEFENSA INDIVIDUAL (5 MINUTOS)
+Amaro Benjamín Caiza Sandoval — NRC 36643 — ESPE
+
+Este es un guion de demostración prevista. Los pasos de React Developer Tools
+requieren la extensión oficial y una comprobación manual; este documento no
+afirma que se haya realizado esa inspección ni que exista su captura.
+
+0:00–0:35 | Presentación y estado inicial
+“La aplicación conserva las tres preguntas y los ocho componentes originales.
+En este laboratorio agregué eventos, estado y comunicación mediante props.
+App guarda las respuestas en un objeto que comienza vacío.”
+Mostrar el encabezado con 0 de 3 y el botón de borrado deshabilitado.
+Escribir un nombre en Registro y una pregunta en Administración para comprobar
+durante la demostración que responder la encuesta conserva esos campos.
+
+0:35–1:20 | Eventos y estado
+“onChange recibe los cambios de los radios y del texto. El hijo toma el valor
+de event.target.value y llama onAnswer(questionId, value). App recibe esos datos
+en handleAnswer y llama setAnswers. useState conserva el objeto entre renders.”
+Seleccionar una opción de la primera pregunta y mostrar 1 de 3. Cambiarla por
+otra y explicar por qué el contador sigue en 1: se reemplaza la misma respuesta.
+Seleccionar una opción de la segunda pregunta y mostrar 2 de 3.
+
+1:20–2:05 | Inmutabilidad y comunicación
+Mostrar handleAnswer en src/App.jsx:
+  setAnswers((prev) => ({ ...prev, [questionId]: value }));
+“La función recibe el estado anterior. Spread copia sus propiedades y la clave
+calculada agrega o sustituye una respuesta en un objeto nuevo. No modifico prev.
+Los datos bajan mediante props: checked a ChoiceOption y value a TextAnswer.
+La función onAnswer también baja como prop; al llamarla, el hijo comunica a App
+el identificador y el nuevo valor. App es el único dueño de answers.”
+
+2:05–2:45 | Progreso y borrado
+Escribir una respuesta en la tercera pregunta y mostrar 3 de 3.
+“El progreso se calcula en cada render con Object.values, filter y trim.
+No necesita otro useState. trim comprueba si hay contenido, pero no cambia
+el texto guardado. Un texto vacío o compuesto solo por espacios no cuenta.”
+Borrar manualmente el texto y volver a escribirlo. Pulsar Borrar mis respuestas.
+“onClick llama handleClear, que establece answers en un nuevo objeto vacío.
+Los controles dependen de ese estado y se limpian. El botón se deshabilita
+cuando no hay respuestas efectivas.” Mostrar que Registro y Administración
+conservan lo escrito y que es posible contestar de nuevo.
+
+2:45–3:20 | useId y accesibilidad
+Mostrar src/components/Panel.jsx.
+“Panel recibe solo title y children. Cada instancia llama useId y relaciona
+su sección con el h2 mediante aria-labelledby. Así, las tres secciones tienen
+los nombres accesibles Registro, Preguntas y Administración sin repetir IDs.
+useId mantiene el identificador de cada instancia durante sus actualizaciones.
+El progreso tiene aria-live polite para comunicar sus cambios sin interrumpir.”
+
+3:20–4:00 | Reconciliación y DOM
+“Actualizar answers vuelve a ejecutar el render para calcular la interfaz.
+React compara el resultado y aplica los cambios necesarios al DOM. Renderizar
+otra vez no significa desmontar ni sustituir todos los nodos. Por ejemplo,
+cambiar un radio actualiza su selección; el contador cambia solo si corresponde.
+Los formularios conservan sus valores porque sus nodos permanecen.”
+En Elements/Inspector seleccionar el párrafo del encabezado y responder una
+pregunta para observar el cambio de texto. Para verificar identidad de nodos,
+seguir la comprobación manual documentada en docs/AUDITORIA.txt; no deducir un desmontaje
+solo de una nueva ejecución de la función del componente.
+
+4:00–5:00 | Inspección prevista con React Developer Tools
+Antes de la defensa, instalar la extensión oficial si falta y abrir la aplicación
+con npm run dev. Abrir las herramientas del navegador y la pestaña Components.
+Responder con “De 2 a 5”, “Shadow DOM” y “Una aplicación de encuestas”.
+Seleccionar App y desplegar Hooks > State (el rótulo puede variar por versión).
+Comprobar que el objeto answers contiene:
+  1: "2to5"
+  2: "shadow-dom"
+  3: "Una aplicación de encuestas"
+Seleccionar el ChoiceOption correspondiente a “De 2 a 5” y mostrar sus props:
+questionId 1, option con value "2to5", checked true y onAnswer como función.
+“La jerarquía muestra dónde aparece el componente: dentro de QuestionCard y
+Panel. rendered by muestra quién creó el elemento React. En este código App
+escribe el JSX de ChoiceOption y lo pasa mediante children, aunque aparezca
+dentro de esos contenedores. Ubicación y autor del elemento son relaciones
+distintas.” Si la extensión no está disponible, reconocerlo y explicar el
+procedimiento pendiente; no presentar la consola como sustituto de Components.
+
+POSIBLES PREGUNTAS Y RESPUESTAS CORTAS
+
+¿Dónde viven las respuestas?
+En answers, el único estado de respuestas, declarado dentro de App.
+
+¿Por qué no guarda cada opción su propio estado?
+App necesita reunir las respuestas para controlar los campos y calcular el avance.
+
+¿Qué significa que un campo sea controlado?
+Su checked o value viene del estado de React; onChange comunica cómo actualizarlo.
+
+¿Qué diferencia hay entre onChange y onAnswer?
+onChange es el evento del control. onAnswer es la prop de función que definimos
+para comunicar a App el identificador de la pregunta y el valor.
+
+¿Por qué onClick={handleClear} y no onClick={handleClear()}?
+La primera forma entrega una función para el clic. La segunda la ejecutaría
+durante el render.
+
+¿Por qué se usa prev?
+La actualización funcional recibe el estado anterior disponible para construir
+el nuevo objeto sin depender de una copia anterior capturada por la función.
+
+¿Qué hacen ...prev y [questionId]?
+Spread copia las respuestas existentes; la clave calculada agrega o reemplaza
+solo la respuesta de esa pregunta.
+
+¿Por qué no aumenta el contador al cambiar una opción?
+La misma pregunta conserva una sola clave en answers; se sustituye su valor.
+
+¿Por qué el progreso no tiene su propio useState?
+Se obtiene directamente de answers y así permanece sincronizado con los campos.
+
+¿Una cadena de espacios cuenta como respuesta?
+No. trim produce una cadena vacía para la comprobación y esa entrada no cuenta.
+
+¿Por qué los radios son exclusivos por pregunta?
+Comparten name dentro de la misma pregunta; cada pregunta tiene otro name.
+Además, checked compara la respuesta guardada con el valor de cada opción.
+
+¿Qué borra el botón?
+Solo answers. Los campos de Registro y Administración pertenecen a otros
+formularios y no forman parte de ese objeto.
+
+¿Para qué sirve useId?
+Para generar el identificador de cada Panel y vincularlo con su encabezado
+accesible. No guarda respuestas ni reemplaza el identificador de una pregunta.
+
+¿Qué diferencia hay entre aria-labelledby y aria-live?
+aria-labelledby obtiene el nombre de una sección desde su encabezado.
+aria-live permite anunciar cambios de contenido, como el progreso.
+
+¿Renderizar de nuevo implica reconstruir todo el DOM?
+No. React calcula el resultado y, al confirmar la actualización, modifica el DOM
+según las diferencias. La identidad se comprueba comparando los nodos reales.
+
+¿Por qué no se pierden los datos de los otros formularios?
+Sus controles mantienen su identidad en el DOM y el borrado solo actualiza answers.
+
+¿Qué puedo comprobar con React Developer Tools?
+La jerarquía de componentes, el estado de App y las props de los hijos.
+La evidencia requerida se obtiene en Components, con App y State desplegados.
+
+¿Quién aparece en rendered by para ChoiceOption?
+App crea ese elemento en su JSX. Panel y QuestionCard reciben y muestran children;
+eso explica por qué la jerarquía visible y rendered by pueden ser distintos.
+
+¿Las respuestas sobreviven a una recarga?
+No. El estado está en memoria; no se agregó almacenamiento ni backend.
+
+¿Se completaron los ejercicios de La Heladería?
+Solo afirmar su realización si se ejecutaron con el material original. La
+implementación de la Encuesta y este guion no prueban que se hayan completado.
+
+¿Qué apoyo de inteligencia artificial se utilizó?
+Se utilizó como apoyo para implementación, revisión técnica, pruebas y preparación
+de documentación. Debo comprender y explicar personalmente cada parte del código.
+

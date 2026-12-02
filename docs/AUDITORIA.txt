@@ -66,3 +66,74 @@ Esas vistas sin la consola de herramientas no son las capturas para Moodle.
 
 Referencia conceptual: https://react.dev/learn/render-and-commit
 Referencia useId: https://react.dev/reference/react/useId
+
+AUDITORÍA TÉCNICA ADICIONAL (CIERRE PREVIO A PUBLICACIÓN)
+La instalación npm ci en una clonación local independiente de ff7c70c agregó
+266 paquetes, auditó 267 y reportó cero vulnerabilidades. Lint y build pasaron;
+el build transformó 38 módulos. La última consulta git status del proceso
+escalado detectó distinta propiedad del clon creado por el usuario del sandbox;
+no es un fallo de lint/build. Se evita cambiar la configuración global de Git.
+La comprobación desde una clonación del remoto se hará después del push.
+
+Se conserva ESLint 9.39.1 y su aviso de fin de soporte. No se desactivaron
+reglas ni se ocultó la advertencia de npm ci. Los plugins instalados declaran
+compatibilidad con ESLint hasta 9, no con 10. Migrar exigiría actualizar más
+paquetes sin necesidad para este laboratorio; npm audit no encontró avisos de
+seguridad en el árbol actual. Fin de soporte no equivale a vulnerabilidad
+reportada y no garantiza que nunca se encuentre alguna en el futuro.
+Fuente: https://eslint.org/version-support/
+
+CONTRASTE CON LOS 30 REQUISITOS SOLICITADOS
+01. Inicio 0/3: aprobado en navegador.
+02. Borrado deshabilitado inicialmente: aprobado.
+03. Seis opciones: cada valor seleccionado y comprobado.
+04. Exclusividad por pregunta: aprobado (un radio marcado por grupo).
+05. Contador 0, 1, 2 y 3: aprobado.
+06. Sustitución sin incrementar: aprobado.
+07. Escritura de texto: aprobado mediante teclado automatizado.
+08. Eliminación manual del texto: aprobado con seleccionar todo y Backspace.
+09. Espacios: no cuentan; si son la única entrada, botón deshabilitado.
+10. Borrado completo: radios sin marcar y textarea vacío.
+11. Responder después del borrado: aprobado hasta 3/3.
+12. Formularios independientes: siete controles conservan datos/selecciones.
+13. Inmutabilidad: revisión del updater funcional con spread, sin asignar a prev.
+14. Único dueño: answers declarado solo en App.
+15. Props: seis checked/onAnswer y TextAnswer value/onAnswer revisados.
+16. Eventos: onChange de hijos y onClick de borrado; referencias sin invocación
+    durante render, verificadas en código e interacción.
+17. Panel: tres regiones con los nombres accesibles solicitados.
+18. Identificadores: 25 únicos.
+19. Referencias accesibles: 21 válidas, ninguna rota.
+20. Navegador: cero console.error, console.warning, pageerror o requests
+    fallidos en la suite. Solo información de React y debug de Vite.
+21. Alcance: sin Router, persistencia, backend, map para JSX ni librería visual.
+22. Componentes: ocho originales, funcionales y export default, conservados.
+23. Preguntas/opciones y CSS: idénticos a b6c662b por comparación Git.
+24. Lint: código de salida 0, sin avisos ni reglas desactivadas para pasar.
+25. Build: código 0, Vite 7.3.8, 38 módulos.
+26. npm ci: aprobado en clonación local limpia; clonación publicada se verifica
+    tras el push y se informa por separado, sin anticipar su resultado.
+27. Auditoría: npm audit --json informó cero vulnerabilidades.
+28. Git: historial anterior conservado y lineal; etapas 03-08 y 03-09 intactas.
+    Se agregan 03-10 a 03-13 con un commit por etapa.
+29. README: actualizado, con estudiante, NRC, ejecución, conceptos y uso de IA.
+30. Entregables: scripts, caches, dependencias, dist y vistas de pruebas fuera
+    de los archivos versionados. Solo código y documentación necesarios.
+
+MATERIALES ACADÉMICOS Y LIMITACIONES
+Se buscó en carpetas relacionadas del semestre. ../Proyecto/heladeria existe:
+usa useState, spread y onToggleStock; Menu conserva menu-title fijo, sin useId.
+No se ejecutaron ni se dan por completadas las seis prácticas de La Heladería.
+../../U2 React.pdf es una presentación ESPE de 60 páginas; dice cubrir 02-01 a
+03-07. ../Deber.docx solo contiene la URL GitHub. No se encontraron el libro
+páginas 128–164 ni los ejercicios originales 03-08 a 03-13.
+
+Tampoco se encontraron los nombres y descriptores de los cuatro criterios de
+5 puntos. No se puede asignar una nota a cada criterio sin inventar su rúbrica:
+- Criterio 1 (5 puntos): descriptor no disponible; valoración docente pendiente.
+- Criterio 2 (5 puntos): descriptor no disponible; valoración docente pendiente.
+- Criterio 3 (5 puntos): descriptor no disponible; valoración docente pendiente.
+- Criterio 4 (5 puntos): descriptor no disponible; valoración docente pendiente.
+La lista de 30 requisitos anterior sí contrasta las exigencias recibidas.
+Faltan la inspección visual de React DevTools, su captura, las prácticas con el
+libro y la defensa individual. No se garantiza 20/20 por una auditoría técnica.

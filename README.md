@@ -35,8 +35,16 @@ Registro y administración conservan el alcance del Laboratorio 1. No se impleme
 
 Con Node 22.23.5 y npm 10.9.9 pasaron `npm run lint` y `npm run build` (Vite 7.3.8, 38 módulos). La etapa 03-11 pasó 17 comprobaciones automatizadas en Chrome: las seis opciones, progreso de 0 a 3, cambios de respuesta, texto vacío y espacios, borrado, independencia de formularios y consola sin errores ni advertencias. Se comprobaron tres regiones con nombre accesible, 25 identificadores únicos y 21 referencias de accesibilidad válidas. `npm audit` informó cero vulnerabilidades.
 
+También pasaron `npm ci`, lint y build en una clonación local limpia previa a la publicación. Se conserva ESLint 9.39.1 por compatibilidad con los plugins actuales, con su advertencia de fin de soporte visible.
+
 En 03-12 se compararon las referencias de los elementos DOM al responder, sustituir y borrar: conservaron su identidad y los datos de los formularios. El contador y las propiedades de los controles sí cambiaron. Una nueva ejecución del render no implica reemplazar nodos. Observaciones y pasos manuales: [auditoría](docs/AUDITORIA.txt).
+
+## Inspección y defensa
+
+En 03-13 se revisaron los perfiles de Firefox y Chrome disponibles sin encontrar React Developer Tools. La inspección visual de State y props y su captura siguen pendientes. Se prepararon [instrucciones oficiales y capturas de Moodle](docs/INSPECCION.txt) y un [guion de cinco minutos](docs/DEFENSA.txt).
+
+Se encontró una Heladería parcial y una presentación hasta 03-07, pero no el libro (páginas 128–164) ni la rúbrica original. No se afirma haber completado las prácticas 03-08 a 03-13 de La Heladería ni una calificación de 20/20.
 
 ## Uso de IA
 
-Se utilizó ChatGPT como apoyo para la implementación de eventos y estado, la configuración de lint y la preparación de las comprobaciones del Laboratorio 2.
+Se utilizó inteligencia artificial como apoyo para la implementación, revisión técnica, pruebas, documentación y preparación de la publicación del repositorio en GitHub.
