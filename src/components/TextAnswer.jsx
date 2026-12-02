@@ -1,9 +1,5 @@
-const TextAnswer = ({ questionId }) => {
+const TextAnswer = ({ questionId, value, onChange }) => {
   const id = `question-${questionId}-answer`;
-
-  const handleChange = (event) => {
-    console.log('Respuesta:', questionId, event.target.value);
-  };
 
   return (
     <div className="form-field">
@@ -12,7 +8,8 @@ const TextAnswer = ({ questionId }) => {
         id={id}
         name={id}
         rows={2}
-        onChange={handleChange}
+        value={value}
+        onChange={onChange}
       />
     </div>
   );
