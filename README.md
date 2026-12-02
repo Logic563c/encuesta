@@ -1,26 +1,40 @@
 # Encuesta de la clase
 
-Laboratorio 1 — Programación Integrativa de Componentes Web, Unidad 2: React.
+Laboratorios 1 y 2 — Programación Integrativa de Componentes Web, Unidad 2: React.
 
 Estudiante: Amaro Benjamín Caiza Sandoval — NRC 36643.
 
 ## Cómo ejecutar
 
-Requisitos: Node.js (22 LTS, 22.12 o superior para Vite 7) y npm.
-
-Desde la raíz del proyecto:
+Entorno verificado: Node.js **22.23.5 LTS** y npm **10.9.9**. Usar estas versiones para reproducir la auditoría.
 
 ```bash
-npm install
+npm ci
 npm run dev
+npm run lint
+npm run build
 ```
 
-Abrir la dirección que muestra Vite en la terminal (normalmente `http://localhost:5173`). Para generar la compilación de producción, ejecutar `npm run build`.
+Abrir la dirección que muestra Vite (normalmente `http://localhost:5173`). Los comandos de lint y build se ejecutan en otra terminal o después de detener Vite.
 
 ## Organización
 
-- `src/components/`: los ocho componentes de la interfaz.
-- `src/data/questions.js`: preguntas de prueba del kit.
-- `src/App.jsx`: composición de registro, preguntas y administración.
+- `src/components/`: ocho componentes de la interfaz.
+- `src/data/questions.js`: preguntas originales del kit.
+- `src/App.jsx`: composición de registro, preguntas y administración; estado de respuestas y progreso derivado.
 
-La interfaz utiliza props y children. En este laboratorio todavía no hay estado ni eventos para guardar el registro o las respuestas.
+## Laboratorio 2
+
+Las opciones y el texto son controlados. `App` conserva `answers` con `useState`, recibe `onAnswer(questionId, value)` y actualiza las respuestas con spread. El encabezado muestra el avance mediante `aria-live`. El botón permite borrar las respuestas. Cada `Panel` obtiene su identificador de `useId`.
+
+Los datos bajan mediante props y los cambios suben mediante `onAnswer`. El progreso se calcula en cada render; las respuestas vacías o con espacios no cuentan. El borrado se deshabilita cuando no hay respuestas efectivas. `Panel` solo recibe `title` y `children`; su `h2` da nombre accesible a la sección mediante `aria-labelledby`.
+
+Registro y administración conservan el alcance del Laboratorio 1. No se implementan rutas, listas con `map` ni persistencia.
+
+## Verificaciones efectuadas
+
+Con Node 22.23.5 y npm 10.9.9 pasaron `npm run lint` y `npm run build` (Vite 7.3.8, 38 módulos). La etapa 03-11 pasó 17 comprobaciones automatizadas en Chrome: las seis opciones, progreso de 0 a 3, cambios de respuesta, texto vacío y espacios, borrado, independencia de formularios y consola sin errores ni advertencias. Se comprobaron tres regiones con nombre accesible, 25 identificadores únicos y 21 referencias de accesibilidad válidas. `npm audit` informó cero vulnerabilidades.
+
+## Uso de IA
+
+Se utilizó ChatGPT como apoyo para la implementación de eventos y estado, la configuración de lint y la preparación de las comprobaciones del Laboratorio 2.
