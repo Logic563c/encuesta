@@ -1,0 +1,68 @@
+﻿LABORATORIO 2 — AUDITORÍA Y COMPROBACIÓN DEL DOM
+Amaro Benjamín Caiza Sandoval — NRC 36643 — ESPE
+Fecha: 2 de diciembre de 2026.
+
+03-12: OBSERVACIONES REALIZADAS
+Se ejecutó Playwright con Chrome 158.0.8127.37 contra Vite en localhost,
+con Node 22.23.5 y npm 10.9.9. En 03-10 y 03-11 pasaron 17 comprobaciones
+por ejecución. No se suman como 34 casos distintos: es la misma suite.
+
+La suite cubrió inicio 0/3 y botón deshabilitado; cada una de las seis
+opciones; exclusividad de los radios; progreso 0, 1, 2 y 3; sustitución sin
+sumar; escritura con teclado; selección total y Backspace; texto de espacios;
+borrado; respuestas nuevas; independencia de Registro y Administración;
+nombres accesibles, IDs y referencias; errores, warnings y requests fallidos.
+
+Se guardaron referencias JavaScript a TODOS los elementos dentro de #root.
+Después de las seis selecciones, escritura, sustitución, borrado y nuevas
+respuestas se compararon las referencias con ===, su orden, cantidad y
+isConnected. En los diez puntos de observación se conservaron los mismos
+elementos. El MutationObserver no registró eliminación de elementos.
+Los inputs de Registro conservaron nombre, correo y carrera; Administración
+conservó texto, tipo, opciones y checkbox, incluso al borrar las respuestas.
+
+Al pasar 0/3 a 1/3 cambió characterData del contador; al cambiar una opción
+de la misma pregunta el contador quedó igual y cambió la propiedad checked.
+También se observaron escrituras de atributos de inputs como name y type.
+Por tanto, no se afirma que React haya modificado exclusivamente el contador.
+Las propiedades checked/value no siempre aparecen como cambios de atributos
+en un MutationObserver; se comprobaron además leyendo sus propiedades DOM.
+
+Interpretación: setAnswers solicita otro render; React calcula el JSX y en
+el commit actualiza el DOM. Ejecutar la función de un componente otra vez
+no significa reemplazar su nodo. La identidad observada, la estructura y
+los tipos estables son coherentes con reconciliación sin remontaje de estos
+componentes. No se instrumentaron ciclos de montaje ni se midió el número
+de renders. StrictMode de desarrollo puede repetir ejecuciones de render.
+
+ACCESIBILIDAD REAL COMPROBADA
+El árbol de accesibilidad de Chrome expuso exactamente las regiones Registro,
+Preguntas y Administración. Se encontraron 25 IDs únicos y 21 referencias
+válidas entre aria-labelledby, aria-describedby y labels htmlFor. El párrafo
+de avance mantuvo aria-live="polite". Esto comprueba las relaciones solicitadas;
+no equivale a una auditoría completa con lector de pantalla.
+
+REPETICIÓN MANUAL EN ELEMENTS / INSPECTOR (NO EJECUTADA EN LA GUI)
+1. Iniciar npm run dev y abrir la URL. Escribir algo en Registro y Administración.
+2. F12 > Elements (Chrome) o Inspector (Firefox). Seleccionar header > p.
+   Abrir el menú contextual > Break on > Subtree modifications
+   (en Firefox, Interrumpir en > Modificación del subárbol).
+3. Seleccionar una primera opción. El depurador puede detenerse en el cambio
+   del texto de progreso. Continuar con F8. Cambiar la opción de la misma
+   pregunta: el contador debe permanecer en 1 y checked cambiar entre radios.
+4. Para verificar identidad explícita: seleccionar el input Nombre en el árbol,
+   clic derecho > Store as global variable (Chrome, por ejemplo temp1).
+   Cambiar opciones y borrar respuestas. Volver a seleccionar ese mismo input
+   y comprobar en Console: temp1 === $0 y temp1.isConnected deben ser true.
+   Es un apoyo para 03-12, no una sustitución de React Developer Tools.
+5. Repetir con una section, su h2, un radio y el textarea de la encuesta.
+   Comprobar que los datos de los dos formularios permanecen escritos.
+6. En Elements > Accessibility revisar Role: region y Name de cada section.
+   Su aria-labelledby debe resolver al h2 situado dentro de esa sección.
+
+Los scripts de navegador, JSON de resultados y vistas auxiliares se guardaron
+fuera del repositorio, en la carpeta temporal lab2-auditoria de esta sesión.
+Esas vistas sin la consola de herramientas no son las capturas para Moodle.
+
+Referencia conceptual: https://react.dev/learn/render-and-commit
+Referencia useId: https://react.dev/reference/react/useId
