@@ -14,7 +14,10 @@ const App = () => {
   const answered = Object.values(answers).filter((value) => value.trim() !== '').length;
 
   const handleAnswer = (questionId, value) => {
-    setAnswers((prev) => ({ ...prev, [questionId]: value }));
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: value
+    }));
   };
 
   const handleClear = () => {
@@ -35,19 +38,19 @@ const App = () => {
               questionId={questions[0].id}
               option={questions[0].options[0]}
               checked={answers[questions[0].id] === questions[0].options[0].value}
-              onChange={(event) => handleAnswer(questions[0].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
             <ChoiceOption
               questionId={questions[0].id}
               option={questions[0].options[1]}
               checked={answers[questions[0].id] === questions[0].options[1].value}
-              onChange={(event) => handleAnswer(questions[0].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
             <ChoiceOption
               questionId={questions[0].id}
               option={questions[0].options[2]}
               checked={answers[questions[0].id] === questions[0].options[2].value}
-              onChange={(event) => handleAnswer(questions[0].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
           </QuestionCard>
 
@@ -56,19 +59,19 @@ const App = () => {
               questionId={questions[1].id}
               option={questions[1].options[0]}
               checked={answers[questions[1].id] === questions[1].options[0].value}
-              onChange={(event) => handleAnswer(questions[1].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
             <ChoiceOption
               questionId={questions[1].id}
               option={questions[1].options[1]}
               checked={answers[questions[1].id] === questions[1].options[1].value}
-              onChange={(event) => handleAnswer(questions[1].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
             <ChoiceOption
               questionId={questions[1].id}
               option={questions[1].options[2]}
               checked={answers[questions[1].id] === questions[1].options[2].value}
-              onChange={(event) => handleAnswer(questions[1].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
           </QuestionCard>
 
@@ -76,7 +79,7 @@ const App = () => {
             <TextAnswer
               questionId={questions[2].id}
               value={answers[questions[2].id] ?? ''}
-              onChange={(event) => handleAnswer(questions[2].id, event.target.value)}
+              onAnswer={handleAnswer}
             />
           </QuestionCard>
 

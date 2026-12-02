@@ -1,5 +1,9 @@
-const ChoiceOption = ({ questionId, option, checked, onChange }) => {
+const ChoiceOption = ({ questionId, option, checked, onAnswer }) => {
   const id = `question-${questionId}-${option.value}`;
+
+  const handleChange = (event) => {
+    onAnswer(questionId, event.target.value);
+  };
 
   return (
     <div className="choice-option">
@@ -9,7 +13,7 @@ const ChoiceOption = ({ questionId, option, checked, onChange }) => {
         name={`question-${questionId}`}
         value={option.value}
         checked={checked}
-        onChange={onChange}
+        onChange={handleChange}
       />
       <label htmlFor={id}>{option.label}</label>
     </div>
